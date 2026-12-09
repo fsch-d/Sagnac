@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phyphox version="1.15">
+  <title>Sagnac Interferometer</title>
+  <category>Optics</category>
+  <description>Fiber-optic Sagnac interferometer. One-second averages from the Arduino Nano 33 BLE Rev2. Time is measured from Arduino acquisition startup.</description>
+  <data-containers>
+    <container size="0">t</container>
+    <container size="0">v1</container>
+    <container size="0">v2</container>
+    <container size="0">f</container>
+    <container size="0">a</container>
+  </data-containers>
+  <input>
+    <bluetooth name="Sagnac" mode="notification" subscribeOnStart="true">
+      <output char="7b9e0002-8c21-4b65-a9e0-53d0a6c10001" conversion="float32LittleEndian" offset="0" length="4">t</output>
+      <output char="7b9e0002-8c21-4b65-a9e0-53d0a6c10001" conversion="float32LittleEndian" offset="4" length="4">v1</output>
+      <output char="7b9e0002-8c21-4b65-a9e0-53d0a6c10001" conversion="float32LittleEndian" offset="8" length="4">v2</output>
+      <output char="7b9e0002-8c21-4b65-a9e0-53d0a6c10001" conversion="float32LittleEndian" offset="12" length="4">f</output>
+      <output char="7b9e0002-8c21-4b65-a9e0-53d0a6c10001" conversion="float32LittleEndian" offset="16" length="4">a</output>
+    </bluetooth>
+  </input>
+  <views>
+    <view label="Photodiodes">
+      <graph label="Photodiode 1" labelX="Time" unitX="s" labelY="Voltage" unitY="V"><input axis="x">t</input><input axis="y">v1</input></graph>
+      <graph label="Photodiode 2" labelX="Time" unitX="s" labelY="Voltage" unitY="V"><input axis="x">t</input><input axis="y">v2</input></graph>
+    </view>
+    <view label="Rotation">
+      <value label="Rotation frequency" unit="Hz" precision="4"><input>f</input></value>
+      <graph label="Rotation frequency" labelX="Time" unitX="s" labelY="Frequency" unitY="Hz"><input axis="x">t</input><input axis="y">f</input></graph>
+    </view>
+    <view label="Sagnac signal">
+      <graph label="Sagnac response" labelX="Rotation frequency" unitX="Hz" labelY="Asymmetry" style="dots"><input axis="x">f</input><input axis="y">a</input></graph>
+      <graph label="Normalized difference" labelX="Time" unitX="s" labelY="Asymmetry"><input axis="x">t</input><input axis="y">a</input></graph>
+    </view>
+  </views>
+  <export><set name="Sagnac Data">
+    <data name="Time (s)">t</data><data name="PD1 (V)">v1</data><data name="PD2 (V)">v2</data><data name="Frequency (Hz)">f</data><data name="Asymmetry">a</data>
+  </set></export>
+</phyphox>
