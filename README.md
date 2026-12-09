@@ -22,19 +22,8 @@ The optical components, fiber coil, photodiodes, Arduino and battery are mounted
 
 ### Optical arrangement
 
-```mermaid
-flowchart LR
-    L[650 nm laser] --> P[Input polarization preparation]
-    P --> B[Input / recombination PBS]
-    B -->|CW launch| E1[PM fiber end 1]
-    B -->|CCW launch| E2[PM fiber end 2]
-    E1 <-->|Counterpropagating light in PM fiber coil| E2
-    E1 -. Returning light .-> B
-    E2 -. Returning light .-> B
-    B -->|Recombined orthogonal polarizations| A[Analyzer PBS at 45 degrees]
-    A --> D1[Photodiode 1]
-    A --> D2[Photodiode 2]
-```
+<img width="1974" height="1397" alt="image" src="https://github.com/user-attachments/assets/1544ac2f-4081-472b-8d09-10b98371a55e" />
+
 
 This is a functional optical schematic, not a scale drawing or a specification of the individual PBS ports. Prepare the input polarization so that both counterpropagating paths are populated. Align the fiber coupling and polarization optics for good interference visibility. Record the actual fiber length, number of turns, coil dimensions and orientation for quantitative comparison with theory.
 
