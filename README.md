@@ -27,24 +27,9 @@ The optical components, fiber coil, photodiodes, Arduino and battery are mounted
 
 This is a functional optical schematic, not a scale drawing or a specification of the individual PBS ports. Prepare the input polarization so that both counterpropagating paths are populated. Align the fiber coupling and polarization optics for good interference visibility. Record the actual fiber length, number of turns, coil dimensions and orientation for quantitative comparison with theory.
 
-### Rotating assembly and electronics
+### Electronics
 
-```mermaid
-flowchart TB
-    subgraph W[Rotating pottery wheel platform]
-        BAT[9 V battery] -->|VIN and GND| MCU[Arduino Nano 33 BLE Rev2]
-        MCU -->|3.3 V and GND| LAS[650 nm laser module]
-        LAS --> OPT[PM fiber interferometer and analyzer PBS]
-        OPT --> PD1[Photodiode 1 and 1 MΩ resistor]
-        OPT --> PD2[Photodiode 2 and 1 MΩ resistor]
-        MCU -->|3.3 V reverse bias| PD1
-        MCU -->|3.3 V reverse bias| PD2
-        PD1 -->|A0| MCU
-        PD2 -->|A1| MCU
-        GY[Onboard z-axis gyroscope] --> MCU
-    end
-    MCU -. Bluetooth Low Energy .-> PHONE[Smartphone: phyphox or serial terminal]
-```
+<img width="2246" height="1399" alt="image" src="https://github.com/user-attachments/assets/3eb89e7b-65c9-442c-8cb4-74daa5c2bbe2" />
 
 The battery and all measurement electronics rotate with the optical setup. No signal cables need to cross the rotating interface during wireless operation.
 
